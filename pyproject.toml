@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build]
+only-include = [
+    "LICENSE",
+    "README.md",
+    "atomic_filesystem_lib.py",
+]
+
+[tool.coverage.report]
+exclude_also = [
+    "raise NotImplementedError\\(\\)?",
+]
+
+[project]
+name = "atomic-filesystem-lib"
+version = "1.0.0"
+authors = [
+  { name="eypowxoa", email="nepozitron@gmail.com" },
+]
+dependencies = [
+    "virtual-path-lib @ git+https://github.com/eypowxoa/python-virtual-path-lib.git",
+]
+description = "Library for scheduling and commiting filesystem operations."
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+
+[project.urls]
+Homepage = "https://github.com/eypowxoa/python-atomic-filesystem-lib"
+Issues = "https://github.com/eypowxoa/python-atomic-filesystem-lib/issues"
